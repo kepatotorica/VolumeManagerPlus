@@ -7,7 +7,8 @@ Requires Android 13.
 ![Screenshot](screenshot.png)
 
 ## Download
-   //TODOASDF make it so that a build is kicked off in a github action on merge that creates a release.
+
+[Download APK](app/build/outputs/apk/debug/app-debug.apk)
 
 ## Usage
 
@@ -16,7 +17,9 @@ Requires Android 13.
 3. It should automatically enable its accessibility service
 4. You can change volume either from
    1. The main interface
-   2. Press any volume button and a popup should appear, completely replace the default volume popup
+   2. Press any volume button
+      - If you have multiple apps activly playing sound it a pop up will appear with the apps making sound.
+      - This does not replace the system volume bar, as it has extended functionality that is very useful.
    3. Enable accessibility button and click the button
 
 ## Compare to [SoundMaster from ShizuTools](https://github.com/legendsayantan/ShizuTools/wiki/SoundMaster)

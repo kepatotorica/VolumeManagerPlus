@@ -47,13 +47,13 @@ fun AppVolumeSlider(
                     Image(
                         bitmap = app.icon!!,
                         contentDescription = "App icon",
-                        modifier = Modifier.size(32.dp),
+                        modifier = Modifier.size(16.dp),
                         contentScale = ContentScale.FillWidth
                     )
                 } else {
                     Box(
                         Modifier
-                            .size(32.dp)
+                            .size(10.dp)
                             .background(Color.Gray)
                     )
                 }
