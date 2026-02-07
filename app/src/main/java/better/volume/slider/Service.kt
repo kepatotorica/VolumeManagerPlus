@@ -43,9 +43,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.AbstractComposeView
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleRegistry
@@ -156,29 +159,37 @@ class Service : AccessibilityService() {
                         unregisterReceiver(receiver)
                     }
                 }
+                val activePlayersCount =
+                    manager.apps.values.sumOf { app -> app.players.count { it.isPlaying } } - 2
+
                 return VolumeManagerTheme {
                     Surface(
                         color = Color.Transparent,
                         contentColor = Color.White,
+                        modifier = Modifier
+                            .testTag("VolumeManagerThemeSurface")
                     ) {
                         Column(
                             modifier = Modifier
+                                .testTag("VolumeManagerThemeColumn")
                                 .background(
                                     Color(0, 0, 0, 0),
 //                                    MaterialTheme.colorScheme.surface, // This is the same as the system volume bar, but for now, if there are no apps visible, we still draw something. I don't like that.
-                                    RoundedCornerShape(
-                                        topStart = 40.dp,
-                                        bottomStart = 40.dp,
-                                        topEnd = 0.dp,
-                                        bottomEnd = 0.dp
-                                    )
+//                                    RoundedCornerShape(
+//                                        topStart = 100.dp,
+//                                        bottomStart = 100.dp,
+//                                        topEnd = 0.dp,
+//                                        bottomEnd = 0.dp
+//                                    )
                                 )
                                 .padding(20.dp, 16.dp)
                         ) {
-                            AppVolumeList(
-                                manager.apps.values,
-                                showAll = false,
-                                onChange = { startIdleTimer() }) {}
+                            if (activePlayersCount >= 2) {
+                                AppVolumeList(
+                                    manager.apps.values,
+                                    showAll = false,
+                                    onChange = { startIdleTimer() }) {}
+                            }
                         }
                     }
                 }
@@ -418,3 +429,4 @@ class Service : AccessibilityService() {
         }
     }
 }
+
